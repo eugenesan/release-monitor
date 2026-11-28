@@ -28,6 +28,10 @@ KCM.SimpleKCM {
     property bool cfg_notifyEnabledDefault
     property string cfg_githubToken
     property string cfg_githubTokenDefault
+    property string cfg_iconIdle
+    property string cfg_iconIdleDefault
+    property string cfg_iconNew
+    property string cfg_iconNewDefault
     property string cfg_downloader
     property string cfg_downloaderDefault
     property string cfg_debianArch
@@ -232,6 +236,20 @@ KCM.SimpleKCM {
                 text: i18n("Show a desktop notification for new releases")
                 checked: page.cfg_notifyEnabled
                 onToggled: page.cfg_notifyEnabled = checked
+            }
+
+            IconField {
+                Kirigami.FormData.label: i18n("Panel icon, nothing new:")
+                presets: ["software-updates-inactive", "update-none", "notifications", "folder-download", "package-available", "tag", "view-visible"]
+                value: page.cfg_iconIdle
+                onEdited: text => page.cfg_iconIdle = text
+            }
+
+            IconField {
+                Kirigami.FormData.label: i18n("Panel icon, new releases:")
+                presets: ["software-updates-updates", "update-high", "notification-active", "package-upgrade", "folder-download", "software-update-available", "emblem-important"]
+                value: page.cfg_iconNew
+                onEdited: text => page.cfg_iconNew = text
             }
 
             QQC2.ComboBox {

@@ -28,6 +28,13 @@
         <entry name="githubToken" type="String">
             <default></default>
         </entry>
+        <!-- icon names (any icon of the theme): panel icon without / with new releases, also used in notifications -->
+        <entry name="iconIdle" type="String">
+            <default>software-updates-inactive</default>
+        </entry>
+        <entry name="iconNew" type="String">
+            <default>software-updates-updates</default>
+        </entry>
         <!-- auto: kioclient6 when installed, else curl; or force "kio" / "curl" -->
         <entry name="downloader" type="String">
             <default>auto</default>

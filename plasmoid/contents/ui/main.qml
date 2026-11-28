@@ -54,7 +54,7 @@ PlasmoidItem {
                                            .toString().replace(/^file:\/\//, "")
 
     // ------------------------------------------------------------ plasmoid properties
-    Plasmoid.icon: newCount > 0 ? "software-updates-updates" : "software-updates"
+    Plasmoid.icon: newCount > 0 ? cfg.iconNew : cfg.iconIdle
     Plasmoid.status: PlasmaCore.Types.ActiveStatus
     Plasmoid.busy: checkingCount > 0 || activeDownloads > 0
 
@@ -518,7 +518,7 @@ PlasmoidItem {
             property string itemUrl: ""
             componentName: "plasma_workspace"
             eventId: "notification"
-            iconName: "system-software-update"
+            iconName: root.cfg.iconNew
             actions: [
                 NotificationAction {
                     label: i18n("Download")
@@ -873,7 +873,7 @@ PlasmoidItem {
 
         Kirigami.Icon {
             anchors.fill: parent
-            source: root.newCount > 0 ? "software-updates-updates" : "software-updates"
+            source: root.newCount > 0 ? root.cfg.iconNew : root.cfg.iconIdle
             fallback: root.newCount > 0 ? "update-high" : "update-none"
             active: compactRoot.containsMouse
         }
